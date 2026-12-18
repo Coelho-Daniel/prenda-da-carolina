@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#153d25">
+  <title>Prenda da Carolina</title>
+  <style>
+    :root { --green:#9bdc36; --deep:#10291b; --red:#c52d35; --cream:#fff6df; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; padding:32px 18px; color:var(--cream); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:radial-gradient(ellipse at 15% 12%,#397d3a 0,transparent 32%),radial-gradient(ellipse at 88% 85%,#7a2029 0,transparent 30%),linear-gradient(145deg,#0b1b12,#173e27 55%,#101a13); display:grid; place-items:center; overflow-x:hidden; }
+    body:before { content:"❄   ✦      ❄        ✧      ❄       ✦      ❄"; position:fixed; inset:12px 0 auto; text-align:center; color:#e8f4df; opacity:.55; letter-spacing:18px; pointer-events:none; font-size:clamp(12px,2vw,20px); }
+    main { width:min(100%,1050px); position:relative; }
+    .topline { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; }
+    .tag { display:inline-flex; align-items:center; gap:8px; padding:8px 13px; border:1px solid #a6d86b66; border-radius:999px; background:#0b2117aa; color:#d5f5ad; font-size:.78rem; font-weight:800; letter-spacing:.13em; text-transform:uppercase; }
+    .ornament { color:#f4d98a; font-size:1.35rem; }
+    h1 { margin:0; text-align:center; font-size:clamp(2rem,6vw,4.4rem); line-height:1; letter-spacing:-.045em; }
+    h1 span { color:var(--green); text-shadow:0 3px 22px #8bdc3655; }
+    .subtitle { text-align:center; color:#d5e6d2; margin:12px 0 25px; }
+    .frame { padding:10px; border-radius:22px; background:linear-gradient(135deg,#a5df47,#e8d69b 48%,#c52d35); box-shadow:0 24px 70px #0009,0 0 0 1px #ffffff22; }
+    .player { overflow:hidden; border-radius:14px; background:#000; position:relative; }
+    video { display:block; width:100%; max-height:72vh; background:#000; }
+    .under { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:17px; }
+    .message { color:#e4edda; font-size:.92rem; }
+    .buttons { display:flex; flex-wrap:wrap; gap:9px; }
+    button,.file-label { display:inline-flex; align-items:center; justify-content:center; gap:8px; border:1px solid #c1e58a66; border-radius:11px; padding:10px 15px; color:#fafff0; background:#183d27; font:inherit; font-weight:650; cursor:pointer; transition:transform .15s,background .15s; }
+    button:hover,.file-label:hover { background:#285b36; transform:translateY(-1px); }
+    .primary { background:var(--red); border-color:#ff9b9b66; }
+    .primary:hover { background:#e13c43; }
+    input[type=file] { display:none; }
+    .footer { margin-top:24px; text-align:center; color:#b9d1b4; font-size:.8rem; }
+    .footer strong { color:#c7ef8c; }
+    @media(max-width:600px) { body{padding:30px 12px}.topline{justify-content:center}.ornament{display:none}.under{justify-content:center;text-align:center}.buttons{justify-content:center;width:100%} }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topline"><span class="tag">💚 Edição especial de Natal</span><span class="ornament">🎄 ✨</span></div>
+    <h1>THE <span>GRINCH</span> PLAYER</h1>
+    <p class="subtitle">Um bocadinho de espírito natalício… à maneira do Grinch. 🎁</p>
+    <div class="frame"><div class="player"><video id="video" controls playsinline preload="metadata"><source src="gemini_generated_video_9daddecd.mp4" type="video/mp4">O teu navegador não suporta a reprodução deste vídeo.</video></div></div>
+    <div class="under"><div class="message">💚 O vídeo está pronto. Carrega no play!</div><div class="buttons"><button class="primary" id="restart" type="button">↺ Recomeçar</button><label class="file-label" for="file">📁 Escolher vídeo</label><input id="file" type="file" accept="video/*"></div></div>
+    <div class="footer">Feito com <strong>um coração três tamanhos maior</strong>… ou talvez não. 💚</div>
+  </main>
+  <script>
+    const video=document.getElementById('video');
+    document.getElementById('restart').addEventListener('click',()=>{video.currentTime=0;video.play()});
+    document.getElementById('file').addEventListener('change',(event)=>{const file=event.target.files&&event.target.files[0];if(!file)return;if(video.dataset.objectUrl)URL.revokeObjectURL(video.dataset.objectUrl);const url=URL.createObjectURL(file);video.dataset.objectUrl=url;video.src=url;video.load();video.play().catch(()=>{})});
+  </script>
+</body>
+</html>
