@@ -42,10 +42,11 @@
     <div class="under"><div class="message">💚 O vídeo está pronto. Carrega no play!</div><div class="buttons"><button class="primary" id="restart" type="button">↺ Recomeçar</button><label class="file-label" for="file">📁 Escolher vídeo</label><input id="file" type="file" accept="video/*"></div></div>
     <div class="footer">Feito com <strong>um coração três tamanhos maior</strong>… ou talvez não. 💚</div>
   </main>
- /* <script>
+  <script>/*
     const video=document.getElementById('video');
     document.getElementById('restart').addEventListener('click',()=>{video.currentTime=0;video.play()});
     document.getElementById('file').addEventListener('change',(event)=>{const file=event.target.files&&event.target.files[0];if(!file)return;if(video.dataset.objectUrl)URL.revokeObjectURL(video.dataset.objectUrl);const url=URL.createObjectURL(file);video.dataset.objectUrl=url;video.src=url;video.load();video.play().catch(()=>{})});
-  </script>*/
+*/
+  </script>
 </body>
 </html>
